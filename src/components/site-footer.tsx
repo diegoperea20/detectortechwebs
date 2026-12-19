@@ -3,7 +3,8 @@ import { GitHubIcon, RadarIcon } from "./icons";
 
 const GITHUB_URL = "https://github.com/diegoperea20";
 const AUTHOR_NAME = "Diego Ivan Perea Montealegre";
-
+const GITHUB_REPO = "https://github.com/diegoperea20/detectortechwebs";
+  
 export function SiteFooter({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
 
@@ -20,7 +21,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           </div>
 
           <a
-            href={GITHUB_URL}
+            href={GITHUB_REPO}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={t.footer.githubLabel}
