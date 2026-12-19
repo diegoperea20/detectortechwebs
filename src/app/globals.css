@@ -1,0 +1,585 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-cobalt: var(--cobalt);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-panel: var(--panel);
+  --color-panel-foreground: var(--panel-foreground);
+  --color-panel-muted: var(--panel-muted);
+  --color-panel-border: var(--panel-border);
+  --font-sans: var(--font-instrument);
+  --font-display: var(--font-bricolage);
+  --font-mono: var(--font-jetbrains);
+}
+
+:root {
+  --background: #f2efe7;
+  --foreground: #11161b;
+  --card: #faf8f2;
+  --card-foreground: #11161b;
+  --muted: #e7e2d6;
+  --muted-foreground: #5d655f;
+  --border: #d5cfc1;
+  --accent: #f04a1d;
+  --accent-foreground: #fff8f2;
+  --cobalt: #1f4bff;
+  --success: #0f7a5a;
+  --warning: #a85a00;
+  --danger: #b3261e;
+  --panel: #10161c;
+  --panel-foreground: #f2efe7;
+  --panel-muted: #9aa6a0;
+  --panel-border: #2a353d;
+  --hard-shadow: #11161b;
+  color-scheme: light;
+}
+
+:root.dark {
+  --background: #0b1015;
+  --foreground: #f2efe7;
+  --card: #121a21;
+  --card-foreground: #f2efe7;
+  --muted: #172129;
+  --muted-foreground: #9aa6a0;
+  --border: #26323b;
+  --accent: #ff6a3d;
+  --accent-foreground: #0b1015;
+  --cobalt: #7d9bff;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #fb7185;
+  --panel: #121a21;
+  --panel-foreground: #f2efe7;
+  --panel-muted: #9aa6a0;
+  --panel-border: #2a3742;
+  --hard-shadow: #000000;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --background: #0b1015;
+    --foreground: #f2efe7;
+    --card: #121a21;
+    --card-foreground: #f2efe7;
+    --muted: #172129;
+    --muted-foreground: #9aa6a0;
+    --border: #26323b;
+    --accent: #ff6a3d;
+    --accent-foreground: #0b1015;
+    --cobalt: #7d9bff;
+    --success: #4ade80;
+    --warning: #fbbf24;
+    --danger: #fb7185;
+    --panel: #121a21;
+    --panel-foreground: #f2efe7;
+    --panel-muted: #9aa6a0;
+    --panel-border: #2a3742;
+    --hard-shadow: #000000;
+    color-scheme: dark;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-instrument), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* La portada toma prestado el lenguaje de un instrumento de inspección:
+   marcas finas, lecturas compactas y una sola zona de señal intensa. */
+.hero-field {
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-field::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  content: "";
+  opacity: 0.65;
+}
+
+.section-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.signal-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.hero-field h1 em {
+  color: var(--accent);
+  font-style: normal;
+}
+
+.scan-preview {
+  position: relative;
+  overflow: hidden;
+  min-height: 19rem;
+  border: 1px solid var(--panel-border);
+  background: var(--panel);
+  color: var(--panel-foreground);
+}
+
+.scan-preview::before,
+.scan-preview::after {
+  position: absolute;
+  z-index: 1;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-color: var(--accent);
+  content: "";
+}
+
+.scan-preview::before {
+  top: 0.75rem;
+  left: 0.75rem;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+
+.scan-preview::after {
+  right: 0.75rem;
+  bottom: 0.75rem;
+  border-right: 1px solid;
+  border-bottom: 1px solid;
+}
+
+.scan-preview__topline,
+.scan-preview__readout {
+  position: absolute;
+  right: 1rem;
+  left: 1rem;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  color: var(--panel-muted);
+  font-size: 0.7rem;
+}
+
+.scan-preview__topline {
+  top: 1rem;
+}
+
+.scan-preview__readout {
+  bottom: 1rem;
+  color: var(--panel-foreground);
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 0.65rem;
+}
+
+.scan-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 13rem;
+  height: 13rem;
+  transform: translate(-50%, -50%);
+}
+
+.scan-orbit::before,
+.scan-orbit::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: color-mix(in srgb, var(--panel-foreground) 16%, transparent);
+  content: "";
+}
+
+.scan-orbit::before {
+  width: 100%;
+  height: 1px;
+  transform: translate(-50%, -50%);
+}
+
+.scan-orbit::after {
+  width: 1px;
+  height: 100%;
+  transform: translate(-50%, -50%);
+}
+
+.scan-orbit__ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1px solid color-mix(in srgb, var(--panel-foreground) 18%, transparent);
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+}
+
+.scan-orbit__ring--outer {
+  width: 100%;
+  height: 100%;
+}
+
+.scan-orbit__ring--inner {
+  width: 51%;
+  height: 51%;
+}
+
+.scan-orbit__line {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 46%;
+  height: 1px;
+  background: var(--accent);
+  transform: rotate(-37deg);
+  transform-origin: left center;
+}
+
+.scan-orbit__point {
+  position: absolute;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.scan-orbit__point--one {
+  top: 2.8rem;
+  right: 2rem;
+}
+
+.scan-orbit__point--two {
+  bottom: 2.35rem;
+  left: 2.65rem;
+  background: var(--cobalt);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--cobalt) 18%, transparent);
+}
+
+.scan-orbit__icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.35rem;
+  height: 1.35rem;
+  color: var(--panel-foreground);
+  transform: translate(-50%, -50%);
+}
+
+.analyzer-stage {
+  border-top: 1px solid var(--foreground);
+}
+
+.analyzer-stage__caption {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.65rem 0;
+  color: var(--muted-foreground);
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 0.63rem;
+}
+
+.analyzer-form {
+  border: 1px solid var(--foreground);
+  background: var(--card);
+  padding: 0.35rem;
+}
+
+.hero-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  list-style: none;
+}
+
+.hero-notes li::before {
+  margin-right: 0.45rem;
+  color: var(--accent);
+  content: "•";
+}
+
+.signal-board {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+
+.signal-board span {
+  padding: 0.75rem 0.9rem;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: 0.78rem;
+}
+
+.signal-board span:nth-child(3n + 1) {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.feature-rail {
+  display: grid;
+  border-top: 1px solid var(--border);
+}
+
+.feature-rail__item {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.feature-rail__item h3 {
+  margin-top: 1rem;
+  font-family: var(--font-bricolage), sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.feature-rail__item p,
+.method-list p {
+  max-width: 27rem;
+  margin-top: 0.55rem;
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.method-section {
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--muted) 44%, transparent);
+}
+
+.method-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--foreground);
+  list-style: none;
+}
+
+.method-list li {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.method-list h3 {
+  font-family: var(--font-bricolage), sans-serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+@media (min-width: 640px) {
+  .signal-board {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .feature-rail,
+  .method-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .feature-rail__item,
+  .method-list li {
+    min-height: 13rem;
+    padding: 1.5rem 1.5rem 1.5rem 0;
+    border-right: 1px solid var(--border);
+  }
+
+  .feature-rail__item + .feature-rail__item,
+  .method-list li + li {
+    padding-left: 1.5rem;
+  }
+
+  .feature-rail__item:last-child,
+  .method-list li:last-child {
+    border-right: 0;
+  }
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
+/* Rejilla de plano técnica para el hero. */
+.bg-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--foreground) 6%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--foreground) 6%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 85% 72% at 50% 0%,
+    black 18%,
+    transparent 80%
+  );
+  mask-image: radial-gradient(
+    ellipse 85% 72% at 50% 0%,
+    black 18%,
+    transparent 80%
+  );
+}
+
+.shadow-hard {
+  box-shadow: 5px 5px 0 0 var(--hard-shadow);
+}
+
+.shadow-hard-sm {
+  box-shadow: 3px 3px 0 0 var(--hard-shadow);
+}
+
+/* Barrido del radar. Es el único movimiento ambiental de la página. */
+.scope-sweep {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 278deg,
+    color-mix(in srgb, var(--accent) 14%, transparent) 326deg,
+    color-mix(in srgb, var(--accent) 72%, transparent) 356deg,
+    transparent 360deg
+  );
+  transform-origin: 50% 50%;
+  animation: scope-sweep 9s linear infinite;
+  -webkit-mask-image: radial-gradient(
+    circle,
+    transparent 0 20%,
+    black 21% 70%,
+    transparent 71%
+  );
+  mask-image: radial-gradient(
+    circle,
+    transparent 0 20%,
+    black 21% 70%,
+    transparent 71%
+  );
+}
+
+@keyframes scope-sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.scope-dot {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .scope-sweep {
+    animation: none;
+  }
+}
+
+/*
+ * Iconos del toggle de tema. Se usa CSS en lugar del variante `dark:` de
+ * Tailwind porque el tema puede venir de la clase manual o del sistema.
+ */
+.theme-icon-sun {
+  display: none;
+}
+
+/* Esquinas suaves para los paneles y controles de la portada. */
+.scan-preview {
+  border-radius: 1.5rem;
+}
+
+.analyzer-form {
+  border-radius: 1.25rem;
+}
+
+.analyzer-form input,
+.analyzer-form button {
+  border-radius: 0.9rem;
+}
+
+.signal-board {
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+.feature-rail,
+.method-list {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+}
+
+.feature-rail__item,
+.method-list li {
+  padding: 1.5rem;
+}
+
+.feature-rail__item:last-child,
+.method-list li:last-child {
+  border-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  .feature-rail__item,
+  .method-list li {
+    padding: 1.5rem;
+    border-bottom: 0;
+  }
+}
+
+main button:not(.analyzer-form button) {
+  border-radius: 0.75rem;
+}
+
+.theme-icon-moon {
+  display: block;
+}
+:root.dark .theme-icon-sun {
+  display: block;
+}
+:root.dark .theme-icon-moon {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .theme-icon-sun {
+    display: block;
+  }
+  :root:not(.light) .theme-icon-moon {
+    display: none;
+  }
+}
